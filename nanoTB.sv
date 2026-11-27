@@ -23,17 +23,18 @@ module nanoCPU_TB;
 
   // programa inicial: inicializa R0 e R1 (slide 15)
   // nas atividades, acrescentar novas instruções neste vetor
-  memory_array_t memoryB = '{
-    0: 'h01E0, // R0 = PMEM[30]
-    1: 'h01F1, // R1 = PMEM[31]
-    2: 'h0202, // R2 = PMEM[32]
-    3: 'h0213, // R3 = PMEM[33]
-    4: 'hF000, // FIM
+  memory_array_t memoryB = {
+    0:  'h01E0,     // R0 = PMEM[30]
+    1:  'h01F1,     // R1 = PMEM[31]
+    2:  'h0202,     // R2 = PMEM[32]
+    3:  'h0213,     // R3 = PMEM[33]
+    4:  'hF000,     // FIM
     30: 'h1111,
     31: 'h2222,
     32: 'h3333,
     33: 'h4444,
-default: 'h0000
+    default: 'h0000
+  };
 
   initial memory = memoryB;  // program to load into the memory
 
