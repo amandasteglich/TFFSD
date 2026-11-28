@@ -1,0 +1,13 @@
+# Diretório de compilação do ModelSim
+work/
+
+# Formas de onda (Waveforms)
+*.wlf
+*.fst
+*.vcd
+
+# Logs e arquivos temporários do ModelSim
+transcript
+modelsim.ini
+*.vstf
+*.mti
