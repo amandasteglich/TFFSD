@@ -3,7 +3,7 @@
  * Fernando Gehm Moraes
  * 16/novembro/2026
  *
- * As partes a completar estão indicadas por comentários "// Atividade xx - <tópico>"
+ * As partes a completar estão indicadas por comentários "// ATIVIDADE xx - <tópico>"
 */
   timeunit 1ns;
   timeprecision 1ps;
@@ -21,8 +21,9 @@ package nanoCPU_pkg;
       iSUB       = 4'h5,
       iADD       = 4'h6,
       iLESS      = 4'h7,
-      iINC       = 4'h8,
-      iDEC       = 4'h9, // Atividade 7 - INC e DEC: incluir as instruções (opcodes 8 e 9)
+      // ATIVIDADE 7 - INC e DEC: incluir as instruções (opcodes 8 e 9)
+      iINC       = 4'h8, 
+      iDEC       = 4'h9, 
       iREAD_IND  = 4'hA,
       iWRITE_IND = 4'hB,
       iEND       = 4'hF
@@ -83,9 +84,10 @@ module NanoCPU
    assign address = (EA==FETCH)  ? PC :
                     (inst==iREAD_IND || inst==iWRITE_IND) ? RS1[7:0] : IR[11:4];
    assign ce = 1'b1; 
-   assign we = (EA == WRITE);        // Atividade 5 - escrita na memória: we ativo no estado WRITE
+   assign we = (EA == WRITE); // ATIVIDADE 5 - escrita na memória: we ativo no estado WRITE, senão, 0.
 
    // register bank - 4 general purpose registers
+   // generate: instancia os 4 registradores e defina o sinal de escrita (wen[i])
    generate
       for (genvar i = 0; i < 4; i++) begin
          Register #(16) reg_inst (.ck(ck), .rst(rst), .we(wen[i]), .D(muxRegIn), .Q(reg_bank[i]));
@@ -93,8 +95,11 @@ module NanoCPU
       end
    endgenerate
 
-   assign addReg   = (EA == LD) ? IR[1:0] : IR[9:8]; // Atividade 1 - banco de registradores: mux ausente (IR[1:0] em LD, senão IR[9:8])
-   assign muxRegIn = (EA == LD) ? dataR   : outalu;  // Atividade 1 - banco de registradores: mux ausente (dataR em LD, senão outalu)
+   // ATIVIDADE 1: A)
+   assign addReg   = (EA == LD) ? IR[1:0] : IR[9:8]; // ATIVIDADE 1 - banco de registradores: mux ausente (IR[1:0] em LD, senão IR[9:8])
+   // addReg : deve receber IR[1:0] apenas no estado LD, por default deve receber IR[9:8]
+   assign muxRegIn = (EA == LD) ? dataR   : outalu;  // ATIVIDADE 1 - banco de registradores: mux ausente (dataR em LD, senão outalu)
+   // muxRegIn : deve receber o dado da memória (dataR) apenas no estado LD, por default deve receber outalu
 
    assign RS1 = reg_bank[IR[5:4]];    // reg bank output multiplexers
    assign RS2 = reg_bank[IR[1:0]];
@@ -103,14 +108,14 @@ module NanoCPU
    always_comb begin
       case (inst)
          iWRITE, iWRITE_IND: outalu = RS2;  // data to be written is the second register
-         // Atividade 3 - ULA: completar as operações XOR, SUB e LESS
-         iXOR:  outalu = RS1 ^ RS2;
-         iSUB:  outalu = RS1 - RS2;
+         // ATIVIDADE 3 - ULA: completar as operações XOR, SUB e LESS
+         iXOR:  outalu = RS1 ^ RS2; 
+         iSUB:  outalu = RS1 - RS2; 
          iLESS: outalu = (RS1 < RS2) ? 16'h0001 : 16'h0000;
-         iINC:  outalu = RS1 + 16'd1;
-         iDEC:  outalu = RS1 - 16'd1;
-          // Atividade 7 - INC e DEC: incluir as operações de incremento e decremento
-         default: outalu = RS1 + RS2;
+         // ATIVIDADE 7 - INC e DEC: incluir as operações de incremento e decremento
+         iINC:  outalu = RS1 + 16'd1; 
+         iDEC:  outalu = RS1 - 16'd1; 
+         default: outalu = RS1 + RS2; // default = ADD, executa por default a soma.
       endcase     
    end
 
@@ -118,7 +123,9 @@ module NanoCPU
    Register #(16) R_IR (.ck(ck), .rst(rst), .we(wIR), .D(dataR), .Q(IR));
    Register #(8)  R_PC (.ck(ck), .rst(rst), .we(wPC), .D(muxPC), .Q(PC));
 
-   assign muxPC = (EA == JMP || (EA == BRANCH && RS2[0])) ? IR[11:4] : PC + 1;   // Atividade 6 - saltos: IR[11:4] se (EA == JMP) ou (EA == BRANCH && RS2[0])
+   // ATIVIDADE 6 - saltos: Recebe 8 bits do IR: IR[11:4] se: C1 = (EA == JMP) ou C2 = (EA == BRANCH && RS2[0])(bit do less ativo)
+   // assign muxPC = (c1 || c2 ) ? IR[11:4] : PC + 1;
+   assign muxPC = (EA == JMP || (EA == BRANCH && RS2[0])) ? IR[11:4] : PC + 1; 
 
    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
    // control block  - manages the execution of instructions
@@ -140,10 +147,11 @@ module NanoCPU
             EXEC:    case (inst)
                         iEND:               EA <= fim;
                         iREAD, iREAD_IND:   EA <= LD;
-                        iWRITE, iWRITE_IND: EA <= WRITE;
-                        iJMP:               EA <= JMP;
-                        iBRANCH:            EA <=  BRANCH;
-                        // Atividade 2 - máquina de estados: iWRITE/iWRITE_IND, iJMP e iBRANCH
+                        //ATIVIDADE 2:
+                        iWRITE, iWRITE_IND: EA <= WRITE; 
+                        iJMP:               EA <= JMP; 
+                        iBRANCH:            EA <=  BRANCH; 
+                        // ATIVIDADE 2 - máquina de estados: iWRITE/iWRITE_IND, iJMP e iBRANCH
                         default:            EA <= ALU;
                      endcase
             fim:     EA <= fim;

@@ -26,29 +26,32 @@ module nanoCPU_TB;
   memory_array_t memoryB = '{
     0: 'h01E0, // R0 = PMEM[30]
     1: 'h01F1, // R1 = PMEM[31]
-    2: 'h0202, // R2 = PMEM[32]
-    3: 'h0213, // R3 = PMEM[33]
-    4: 'h6003, //SOMA
-    5: 'h5101, //SUB
-    6: 'h4300, //XOR
-    7: 'h7210, //LESS
+    2: 'h0202, // R2 = PMEM[32] //ATIVIDADE 1: B) Completar
+    3: 'h0213, // R3 = PMEM[33] //ATIVIDADE 1: B) Completar
+    // ATIVIDADE 4: Acrescentar código em binário ao testbench:
+    4: 'h6003, // SOMA (R0 <- R0 + R3)
+    5: 'h5101, // SUB (R1 <- R0 – R1)
+    6: 'h4300, // XOR (R3 <- R0 xor R0)
+    7: 'h7210, // LESS (R2 <- R1 < R0)
     8: 'h10F0, //R0 (5555) na pos 15
     9: 'h1101, //R1 (3333) na pos 16
     10: 'h1112, //R2 (0001) na pos 17
-    11: 'h3FF2, // branch to 255 (xFF) if R2=1
-    20: 'h8000, // INC R0
-    21: 'h8110, // INC R1
-    22: 'h9220, // DEC R2
-    23: 'h9330, // DEC R3
+    // ATIVIDADE 7:
+    11: 'h3FF2, // branch to 255 (xFF) if R2=1, salto condicional para endereço 255 se R2=1
+    20: 'h8000, // INC R0 (R0 <- R0 + 1)
+    21: 'h8110, // INC R1 (R1 <- R1 + 1)
+    22: 'h9220, // DEC R2 (R2 <- R2 - 1)
+    23: 'h9330, // DEC R3 (R3 <- R3 - 1)
     24: 'hF000, // NOVO FIM
     30: 'h1111,
     31: 'h2222,
     32: 'h3333,
     33: 'h4444,
-    255: 'h2140,
+    255: 'h2140, //ATIVIDADE 7: unconditional jump to 20 (x14), no endereço 255 salta para endereço 20 ((14)16)
   default: 'h0000
   };
 
+// ATIVIDADE 8: Executar programa exemplo:
   memory_array_t memoryH = '{
     0: 'h4000,  //xor entre R0, R0, R0
     1: 'h4111,  //xor entre R1, R1, R1
@@ -63,6 +66,7 @@ module nanoCPU_TB;
     default: 'h0000
   };
 
+  // ATIVIDADE 9: Ordenar a matrícula: A)
   memory_array_t memoryM = '{
     0:  'h4000, //xor entre R0, R0, R0(zerar R0)
     1:  'h12A0, //write R0(0) no endereço 42(trocas) 
@@ -84,7 +88,7 @@ module nanoCPU_TB;
     17: 'hA002, //read_ind pra ler o valor de v[j] em R2
     18: 'hA013, //read_ind pra ler o valor de v[j+1] em R3
     19: 'h7232, //comparar menor (R3<R2) e salvar em R2
-    20: 'h3162, //salto cond. = se R2==1, vai pra linha 22              ***
+    20: 'h3162, //salto cond. = se R2==1, vai pra linha 22
     21: 'h21F0, //jmp = senão, pula troca e vai pra linha 31
     22: 'hA002, //read_ind pra ler o valor de v[j] em R2
     23: 'hB003, //write_ind pra escrever o valor de R3(v[j+1]) em R0
