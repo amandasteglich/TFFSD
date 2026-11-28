@@ -23,7 +23,7 @@ module nanoCPU_TB;
 
   // programa inicial: inicializa R0 e R1 (slide 15)
   // nas atividades, acrescentar novas instruções neste vetor
-  memory_array_t memoryB = {
+  memory_array_t memoryB = '{
     0: 'h01E0, // R0 = PMEM[30]
     1: 'h01F1, // R1 = PMEM[31]
     2: 'h0202, // R2 = PMEM[32]
@@ -49,7 +49,7 @@ module nanoCPU_TB;
   default: 'h0000
   };
 
-  memory_array_t memoryH = {
+  memory_array_t memoryH = '{
     0: 'h4000,  //xor entre R0, R0, R0
     1: 'h4111,  //xor entre R1, R1, R1
     2: 'h0093,  //read na posição 9(valor 10) e bota no R3(reg3)
@@ -63,7 +63,67 @@ module nanoCPU_TB;
     default: 'h0000
   };
 
-  initial memory = memoryH;  // program to load into the memory
+  memory_array_t memoryM = '{
+    0:  'h4000, //xor entre R0, R0, R0(zerar R0)
+    1:  'h12A0, //write R0(0) no endereço 42(trocas) 
+    2:  'h12B0, //write R0(0) no endereço 43(passadas)  
+    3:  'h0290, //read mem[41](48) pro R0 
+    4:  'h0281, //read mem[40](8) pro R1 
+    5:  'h6001, //somar R0 + R1 e guardar em R0
+    6:  'h9000, //dec no R0 pro bubbleSort não estourar o vetor e comparar com endereço fora dele 
+    7:  'h12D0, //write R0(55) no endereço 45(ponteiro para final do vetor) 
+    8:  'h4000, //xor entre R0, R0, R0(zerar R0)
+    9:  'h12C0, //write R0(0) no endereço 44(trocou)  
+    10: 'h02B0, //read mem[43](0) pro R0 
+    11: 'h8000, //inc em R0(R0++) 
+    12: 'h12B0, //write R0(1) pro endereço 43(passadas)
+    13: 'h0290, //read mem[41](48) pro R0(ponteiro pro começo do vetor)
+    14: 'h4111, //xor entre R1, R1, R1(zerar R1)
+    15: 'h6101, //add (R1=R0+R1)
+    16: 'h8111, //inc em R1(R1++)
+    17: 'hA002, //read_ind pra ler o valor de v[j] em R2
+    18: 'hA013, //read_ind pra ler o valor de v[j+1] em R3
+    19: 'h7232, //comparar menor (R3<R2) e salvar em R2
+    20: 'h3162, //salto cond. = se R2==1, vai pra linha 22              ***
+    21: 'h21F0, //jmp = senão, pula troca e vai pra linha 31
+    22: 'hA002, //read_ind pra ler o valor de v[j] em R2
+    23: 'hB003, //write_ind pra escrever o valor de R3(v[j+1]) em R0
+    24: 'hB012, //write_ind pra escrever o valor de R2(v[j]) em R1
+    25: 'h4222, //xor entre R2, R2, R2(zerar R2)
+    26: 'h8222, //inc em R2(R2++)
+    27: 'h12C2, //write R2 pro endereço 44(trocou = 1)
+    28: 'h02A2, //read mem[42] pro R2
+    29: 'h8222, //inc em R2(R2++)
+    30: 'h12A2, //write R2 pro endereço 42(trocas)
+    31: 'h8000, //inc em R0(R0++)
+    32: 'h02D1, //read mem[45] pro R1(ponteiro pro fim do vetor)
+    33: 'h7201, //comparar menor (R0 < R1) e salvar em R2
+    34: 'h30E2, //salto cond. = se R2==1, vai pra linha 14
+    35: 'h02C2, //read mem[44] em R2(trocou)
+    36: 'h3082, //salto cond. = se R2==1, vai pra linha 8
+    37: 'hF000, //FINALMENTE ACABOU
+    38: 'h0000, //
+    39: 'h0000, //
+    40: 'h0008, // N: número de elementos (8)
+    41: 'h0030, // ponteiro para o vetor (endereço 48)
+    42: 'h0000, // resultado: total de trocas
+    43: 'h0000, // resultado: total de passadas
+    44: 'h0000, // variável auxiliar (ex: trocou)
+    45: 'h0000, // variável auxiliar (ex: endereço final)
+    46: 'h0000, // variável auxiliar
+    47: 'h0000, // variável auxiliar
+    48: 'h0002, // 2 - 1º dígito da matrícula
+    49: 'h0005, // 5 - 2º dígito da matrícula
+    50: 'h0002, // 2 - 3º dígito da matrícula
+    51: 'h0000, // 0 - 4º dígito da matrícula
+    52: 'h0004, // 4 - 5º dígito da matrícula
+    53: 'h0001, // 1 - 6º dígito da matrícula
+    54: 'h0003, // 3 - 7º dígito da matrícula
+    55: 'h0006, // 6 - 8º dígito da matrícula
+    default: 'h0000
+  };
+
+  initial memory = memoryM;  // program to load into the memory
 
   // Generate clock and reset signals
   initial begin
