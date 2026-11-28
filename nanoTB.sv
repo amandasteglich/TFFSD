@@ -23,7 +23,7 @@ module nanoCPU_TB;
 
   // programa inicial: inicializa R0 e R1 (slide 15)
   // nas atividades, acrescentar novas instruções neste vetor
-  memory_array_t memoryB = '{
+  memory_array_t memoryB = {
     0: 'h01E0, // R0 = PMEM[30]
     1: 'h01F1, // R1 = PMEM[31]
     2: 'h0202, // R2 = PMEM[32]
@@ -46,10 +46,24 @@ module nanoCPU_TB;
     32: 'h3333,
     33: 'h4444,
     255: 'h2140,
-default: 'h0000
-};
+  default: 'h0000
+  };
 
-  initial memory = memoryB;  // program to load into the memory
+  memory_array_t memoryH = {
+    0: 'h4000,  //xor entre R0, R0, R0
+    1: 'h4111,  //xor entre R1, R1, R1
+    2: 'h0093,  //read na posição 9(valor 10) e bota no R3(reg3)
+    3: 'h6110,  //add R1, R1, R0 é a = a + i
+    4: 'h8000,  //inc R0, R0 é basicamente R0++
+    5: 'h7203,  //menor R2, R0, R3 = R2 recebe 1(true) se i<10 se não recebe 0(false)
+    6: 'h3032,  //saldo cond 3, R2 = se R2 for 1(true) volta pra 3(instrução 3)
+    7: 'h10A1,  //write R1, 10 = escreve a na posição 10
+    8: 'hF000,  //fim
+    9: 'h000A,  //valor 10
+    default: 'h0000
+  };
+
+  initial memory = memoryH;  // program to load into the memory
 
   // Generate clock and reset signals
   initial begin
