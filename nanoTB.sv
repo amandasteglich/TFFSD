@@ -33,6 +33,7 @@ module nanoCPU_TB;
     5: 'h5101, // SUB (R1 <- R0 – R1)
     6: 'h4300, // XOR (R3 <- R0 xor R0)
     7: 'h7210, // LESS (R2 <- R1 < R0)
+    // ATIVIDADE 5: Teste de escrita na memória:
     8: 'h10F0, //R0 (5555) na pos 15
     9: 'h1101, //R1 (3333) na pos 16
     10: 'h1112, //R2 (0001) na pos 17

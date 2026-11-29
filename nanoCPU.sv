@@ -84,7 +84,8 @@ module NanoCPU
    assign address = (EA==FETCH)  ? PC :
                     (inst==iREAD_IND || inst==iWRITE_IND) ? RS1[7:0] : IR[11:4];
    assign ce = 1'b1; 
-   assign we = (EA == WRITE); // ATIVIDADE 5 - escrita na memória: we ativo no estado WRITE, senão, 0.
+   assign we = (EA == WRITE); // ATIVIDADE 5 - escrita na memória:
+   // we ativo no estado WRITE, senão, 0.
 
    // register bank - 4 general purpose registers
    // generate: instancia os 4 registradores e defina o sinal de escrita (wen[i])
@@ -96,9 +97,11 @@ module NanoCPU
    endgenerate
 
    // ATIVIDADE 1: A)
-   assign addReg   = (EA == LD) ? IR[1:0] : IR[9:8]; // ATIVIDADE 1 - banco de registradores: mux ausente (IR[1:0] em LD, senão IR[9:8])
+   assign addReg   = (EA == LD) ? IR[1:0] : IR[9:8]; // ATIVIDADE 1 - banco de registradores: 
+   // mux ausente (IR[1:0] em LD, senão IR[9:8])
    // addReg : deve receber IR[1:0] apenas no estado LD, por default deve receber IR[9:8]
-   assign muxRegIn = (EA == LD) ? dataR   : outalu;  // ATIVIDADE 1 - banco de registradores: mux ausente (dataR em LD, senão outalu)
+   assign muxRegIn = (EA == LD) ? dataR   : outalu;  // ATIVIDADE 1 - banco de registradores:
+   // mux ausente (dataR em LD, senão outalu)
    // muxRegIn : deve receber o dado da memória (dataR) apenas no estado LD, por default deve receber outalu
 
    assign RS1 = reg_bank[IR[5:4]];    // reg bank output multiplexers
@@ -123,7 +126,8 @@ module NanoCPU
    Register #(16) R_IR (.ck(ck), .rst(rst), .we(wIR), .D(dataR), .Q(IR));
    Register #(8)  R_PC (.ck(ck), .rst(rst), .we(wPC), .D(muxPC), .Q(PC));
 
-   // ATIVIDADE 6 - saltos: Recebe 8 bits do IR: IR[11:4] se: C1 = (EA == JMP) ou C2 = (EA == BRANCH && RS2[0])(bit do less ativo)
+   // ATIVIDADE 6 - saltos: Recebe 8 bits do IR: IR[11:4] se: C1 = (EA == JMP)
+   // ou C2 = (EA == BRANCH && RS2[0])(bit do less ativo)
    // assign muxPC = (c1 || c2 ) ? IR[11:4] : PC + 1;
    assign muxPC = (EA == JMP || (EA == BRANCH && RS2[0])) ? IR[11:4] : PC + 1; 
 
